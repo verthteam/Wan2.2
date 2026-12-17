@@ -1,0 +1,28 @@
+# Verth motion reel pipeline
+
+Branded social-video edit: word-synced captions, motion-graphic title cards,
+infographics, a full-screen animated cutaway (original voice over it, speaker PiP),
+punch-in zooms, an original music bed and sound effects, a branded end card and a
+reel cover. The source's cuts and colour are preserved: there is no regrade and no re-cut.
+
+Brand (from verth.it): navy #011539, orange #F47201, sunburst #FD9302,
+off-white #FAF9F6; Manrope 800 for display, Inter for body; the check-wing mark.
+Fonts and mark: `https://verth.it/assets/fonts/manrope-var-latin.woff2`,
+`https://verth.it/assets/verth-mark-560.png`, with Inter-ExtraBold.otf from /usr/share/fonts.
+
+## Steps (W = work folder holding manrope.woff2, mark.png, Inter-ExtraBold.otf)
+1. `ffmpeg -i SRC -ac 1 -ar 16000 audio16k.wav`, then
+   `python3 transcribe.py audio16k.wav words.json large-v3 > words.txt`
+2. `python3 timeline.py words.json captions.json`: caption groups, merged
+   tokens and emphasis words. Edit EMPH and the joins per video.
+3. `python3 faces.py SRC faces.json`: face boxes, to choose safe zones for
+   captions and titles and the zoom anchor.
+4. Copy `projects/<video>/overlay.html` and edit its `draw()` timeline (title cards,
+   stat/versus cards, cutaway, CTA, end card, side-angle caption ranges).
+5. Stills check: `node render_overlay.js overlay.html captions.json stills 0 0 <times...>`,
+   then `python3 composite.py SRC stills chk <times...>`
+6. All frames (about 20 s across 4 workers):
+   `node render_overlay.js overlay.html captions.json ov <from> <to>`
+7. `python3 composite.py SRC ov video_noaudio.mp4`: zoom plan (SEG) + overlay + PiP.
+8. `python3 audio.py SRC mix.f32`: voice + ducked music + SFX (event times inside).
+9. Mux with `volume`+`alimiter`, and check `ebur128` for I = -14 LUFS and TP < -1.5.
