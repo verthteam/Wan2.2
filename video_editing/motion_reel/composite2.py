@@ -47,6 +47,28 @@ def trans_fx(t):
         if ty=='zoom' and c<=t<c+0.32: return ('zoom',1-(t-c)/0.32,0,i)
         if ty=='glitch' and c-0.07<=t<c+0.12: return ('glitch',1-abs(t-c)/0.12,0,i)
     return None
+GR=cfg.get('grade')
+if GR:
+    _yy,_xx=np.mgrid[0:H,0:W].astype(np.float32); _r2=((_xx-W/2)/(W*0.62))**2+((_yy-H*0.45)/(H*0.6))**2
+    VIG=(1-GR.get('vignette',0.25)*np.clip(_r2,0,1.6)**1.3)[...,None].astype(np.float32)
+    _x=(np.arange(256,dtype=np.float32)/255)**GR.get('gamma',1.0)
+    _c=GR.get('contrast',0.12); _curve=_x+_c*np.sin(2*np.pi*(_x-0.5))*-1/(2*np.pi)*2*np.pi*0.5*(1-np.abs(2*_x-1))
+    _curve=np.clip(GR.get('lift',0.025)+_curve*(1-GR.get('lift',0.025)-GR.get('roll',0.03)),0,1)
+    CURVE=(_curve*255).astype(np.float32)
+def grade(fr):
+    f=CURVE[fr]                      # filmic S-curve with lifted blacks / rolled highlights (per channel LUT)
+    lum=(0.2126*f[...,0]+0.7152*f[...,1]+0.0722*f[...,2])[...,None]/255
+    sh=(1-lum)**2; hi=lum**2
+    # skin protection: reduce toning where hue is skin-like (r>g>b)
+    skin=np.clip(((f[...,0]-f[...,1])/40)*((f[...,1]-f[...,2])/30),0,1)[...,None]
+    tone=1-0.6*skin
+    f=f+tone*(sh*np.array(GR.get('shadow',[-7,2,9]),np.float32)+hi*np.array(GR.get('high',[8,3,-6]),np.float32))
+    g=(0.2126*f[...,0]+0.7152*f[...,1]+0.0722*f[...,2])[...,None]
+    f=g+(f-g)*GR.get('sat',0.93)
+    f=f*VIG
+    gs=GR.get('grain',0)
+    if gs: f=f+np.random.default_rng().normal(0,gs,(H//2,W//2,1)).astype(np.float32).repeat(2,0).repeat(2,1)
+    return np.clip(f,0,255).astype(np.uint8)
 def compose(t,raw):
     z=zoom(t); dx,dy=shake(t)
     fx=trans_fx(t)
@@ -68,6 +90,7 @@ def compose(t,raw):
         for _ in range(5):
             y0=int(rng.integers(0,H-80)); h=int(rng.integers(20,90)); g[y0:y0+h]=np.roll(g[y0:y0+h],int(rng.integers(-90,90)*k),1)
         fr=g
+    if GR: fr=grade(fr)
     f=fr.astype(np.float32)
     sp,s=split_p(t)
     if sp>0:

@@ -42,7 +42,7 @@ function chip(t,t0,t1,o){if(t<t0||t>t1)return;const p=eElastic(lin(t,t0,t0+.45))
 function burst(t,t0,cx,cy,col=SUN,n=10,R=120){const p=lin(t,t0,t0+.45);if(p<=0||p>=1)return;x.save();x.translate(cx,cy);x.strokeStyle=col;x.lineWidth=8;x.lineCap='round';x.globalAlpha=1-p;
  for(let i=0;i<n;i++){const an=i*2*Math.PI/n;const r0=R*.4+R*eOut(p),r1=r0+R*.35*(1-p);x.beginPath();x.moveTo(Math.cos(an)*r0,Math.sin(an)*r0);x.lineTo(Math.cos(an)*r1,Math.sin(an)*r1);x.stroke()}x.restore()}
 function donutCard(t){const t0=12.05,t1=15.9;if(t<t0||t>t1)return;const a=env(t,t0,t1,.25,.2),s=eBack(lin(t,t0,t0+.35));
- x.save();x.translate(540,330);x.scale(s,s);x.globalAlpha=a;shadow(28,12,.45);x.fillStyle='rgba(1,21,57,.95)';rr(-470,-190,940,380,36);x.fill();noShadow();x.lineWidth=3;x.strokeStyle='rgba(244,114,1,.6)';x.stroke();
+ x.save();x.translate(540,262);x.scale(s*.8,s*.8);x.globalAlpha=a;shadow(28,12,.45);x.fillStyle='rgba(1,21,57,.95)';rr(-470,-190,940,380,36);x.fill();noShadow();x.lineWidth=3;x.strokeStyle='rgba(244,114,1,.6)';x.stroke();
  const p=.6*eInOut(lin(t,12.3,13.5));x.lineCap='round';x.lineWidth=36;x.strokeStyle='rgba(230,229,228,.13)';x.beginPath();x.arc(-290,0,110,0,7);x.stroke();
  if(p>0){const gg=x.createLinearGradient(-400,-110,-180,110);gg.addColorStop(0,SUN);gg.addColorStop(1,ORANGE);x.strokeStyle=gg;x.beginPath();x.arc(-290,0,110,-Math.PI/2,-Math.PI/2+Math.PI*2*p);x.stroke()}
  x.textAlign='center';font(58);x.fillStyle=CREAM;x.fillText(Math.round(p/.6*3)+'M',-290,20);x.textAlign='left';
@@ -52,33 +52,34 @@ function donutCard(t){const t0=12.05,t1=15.9;if(t<t0||t>t1)return;const a=env(t,
  x.restore();}
 // closers chasing strangers vs buyers inside the CRM
 function chase(t){const t0=22.0,t1=30.0;if(t<t0||t>t1)return;const a=env(t,t0,t1,.3,.25);
- x.save();x.globalAlpha=a;x.translate(0,(1-eOut(lin(t,t0,t0+.3)))*-40);shadow(28,12,.45);x.fillStyle='rgba(1,21,57,.95)';rr(50,110,980,440,36);x.fill();noShadow();x.lineWidth=3;x.strokeStyle='rgba(244,114,1,.6)';x.stroke();
- font(30);x.letterSpacing='5px';x.fillStyle=SUN;x.fillText('WHAT WE SAW',90,165);x.letterSpacing='0px';
+ x.save();x.globalAlpha=a;x.translate(0,(1-eOut(lin(t,t0,t0+.3)))*-40);shadow(28,12,.45);x.fillStyle='rgba(1,21,57,.95)';rr(40,96,1000,216,30);x.fill();noShadow();x.lineWidth=3;x.strokeStyle='rgba(244,114,1,.6)';x.stroke();
+ font(24);x.letterSpacing='4px';x.fillStyle=SUN;x.fillText('WHAT WE SAW',70,134);x.letterSpacing='0px';
  // strangers (right)
- const sp=eOut(lin(t,24.9,25.4));for(let i=0;i<4;i++){const X=680+i*95,Y=255+(i%2)*70;if(sp<=0)break;x.save();x.globalAlpha=a*sp;x.beginPath();x.arc(X,Y,42,0,7);x.fillStyle='rgba(230,229,228,.18)';x.fill();font(48);x.fillStyle=INK;x.textAlign='center';x.fillText('?',X,Y+17);x.restore()}
- if(sp>0){x.save();x.globalAlpha=a*sp;font(34,700);x.fillStyle=INK;x.textAlign='center';x.fillText('random strangers',820,395);x.restore()}
- x.textAlign='left';
+ const sp=eOut(lin(t,24.9,25.4));if(sp>0){x.save();x.globalAlpha=a*sp;for(let i=0;i<4;i++){const X=806+i*58,Y=212+(i%2)*40;x.beginPath();x.arc(X,Y,30,0,7);x.fillStyle='rgba(230,229,228,.18)';x.fill();font(36);x.fillStyle=INK;x.textAlign='center';x.fillText('?',X,Y+13)}
+  font(26,700);x.fillStyle=INK;x.fillText('random strangers',893,293);x.restore();x.textAlign='left'}
  // closer running right
- const cp=eOut(lin(t,24.05,24.6));if(cp>0){const X=170+380*eInOut(lin(t,24.3,27.0)),Y=280+Math.abs(Math.sin(t*12))*-14;x.save();x.translate(X,Y);x.beginPath();x.arc(0,0,58,0,7);x.fillStyle=ORANGE;x.fill();icon('user',66,NAVY);x.restore();
-  font(34,700);x.fillStyle=SUN;x.textAlign='center';x.fillText('closer',X,385);x.textAlign='left';for(let i=0;i<3;i++){x.fillStyle=`rgba(253,147,2,${.5-i*.15})`;x.fillRect(X-90-i*40,Y-10+i*14,40,6)}}
- // CRM card with buyers (left/bottom)
- const bp=eBack(lin(t,27.07,27.4));if(bp>0){x.save();x.translate(270,470);x.scale(bp,bp);x.fillStyle=CREAM;rr(-190,-60,380,120,20);x.fill();x.save();x.translate(-140,0);icon('db',50,NAVY);x.restore();
-  font(34);x.fillStyle=NAVY;x.fillText('YOUR CRM',-90,-6);font(24,700);x.fillStyle=BURNT;x.fillText('real buyers inside',-90,30);x.restore();
-  const ap=eOut(lin(t,28.9,29.3));if(ap>0){x.save();x.globalAlpha=a*ap;x.strokeStyle=SUN;x.lineWidth=8;x.lineCap='round';x.beginPath();x.moveTo(520,470);x.lineTo(620,470);x.moveTo(520,470);x.lineTo(550,445);x.moveTo(520,470);x.lineTo(550,495);x.stroke();font(36);x.fillStyle=SUN;x.fillText('THEY WERE HERE',640,483);x.restore()}}
+ const cp=eOut(lin(t,24.05,24.6));if(cp>0){const X=530+110*eInOut(lin(t,24.3,27.0)),Y=212+Math.abs(Math.sin(t*12))*-10;x.save();x.globalAlpha=a*cp;x.translate(X,Y);x.beginPath();x.arc(0,0,42,0,7);x.fillStyle=ORANGE;x.fill();icon('user',48,NAVY);x.restore();
+  x.save();x.globalAlpha=a*cp;font(26,700);x.fillStyle=SUN;x.textAlign='center';x.fillText('your closer',X,293);for(let i=0;i<3;i++){x.fillStyle=`rgba(253,147,2,${.5-i*.15})`;x.fillRect(X-82-i*34,Y-8+i*12,32,5)}x.restore();x.textAlign='left'}
+ // CRM card with real buyers (left), glows when he says "inside their own CRMs"
+ const bp=eBack(lin(t,27.07,27.4));if(bp>0){x.save();x.translate(255,228);x.scale(bp,bp);const gl=eOut(lin(t,28.9,29.3));
+  if(gl>0){x.shadowColor=`rgba(253,147,2,${.9*gl})`;x.shadowBlur=36*gl}x.fillStyle=CREAM;rr(-185,-62,370,124,20);x.fill();x.shadowColor='transparent';x.shadowBlur=0;
+  if(gl>0){x.lineWidth=6;x.strokeStyle=SUN;x.stroke()}x.save();x.translate(-135,0);icon('db',48,NAVY);x.restore();
+  font(34);x.fillStyle=NAVY;x.fillText('YOUR CRM',-90,-6);font(24,700);x.fillStyle=BURNT;x.fillText(gl>0?'real buyers were here':'real buyers inside',-90,30);x.restore()}
  x.restore();}
 function order(t){const t0=30.05,t1=35.6;if(t<t0||t>t1)return;const a=env(t,t0,t1,.25,.15);
- x.save();x.globalAlpha=a;font(30);x.letterSpacing='5px';x.fillStyle=SUN;const kp=eOut(lin(t,t0,t0+.3));x.fillText('WHAT WE LEARNED: HIRE',90,140+(1-kp)*20);x.letterSpacing='0px';
+ x.save();x.globalAlpha=a;font(26);x.letterSpacing='5px';x.fillStyle=SUN;const kp=eOut(lin(t,t0,t0+.3));x.fillText('WHAT WE LEARNED: HIRE',80,92+(1-kp)*14);x.letterSpacing='0px';
  const L=[{t:32.71,s:'Follow-ups',n:'1'},{t:33.53,s:'Client success',n:'2'},{t:34.99,s:'Sales — after',n:'3'}];
- L.forEach((l,i)=>{const p=eBack(lin(t,l.t,l.t+.25));if(p<=0)return;const Y=190+i*120;x.save();x.translate(90,Y);x.scale(p,p);
-  shadow(18,8,.4);x.fillStyle=i<2?CREAM:'rgba(1,21,57,.92)';rr(0,0,i<2?560:520,100,20);x.fill();noShadow();x.fillStyle=ORANGE;rr(0,0,100,100,20);x.fill();
-  font(60);x.fillStyle=NAVY;x.textAlign='center';x.fillText(l.n,50,72);x.textAlign='left';font(52);x.fillStyle=i<2?NAVY:INK;x.fillText(l.s,124,70);x.restore()});
+ L.forEach((l,i)=>{const p=eBack(lin(t,l.t,l.t+.25));if(p<=0)return;const Y=110+i*62;font(38);const w=tw(l.s)+110;x.save();x.translate(80,Y);x.scale(p,p);
+  shadow(14,6,.4);x.fillStyle=i<2?CREAM:'rgba(1,21,57,.92)';rr(0,0,w,54,14);x.fill();noShadow();x.fillStyle=ORANGE;rr(0,0,58,54,14);x.fill();
+  font(36);x.fillStyle=NAVY;x.textAlign='center';x.fillText(l.n,29,40);x.textAlign='left';font(38);x.fillStyle=i<2?NAVY:INK;x.fillText(l.s,78,41);x.restore()});
  x.restore();}
 function cta(t){const t0=38.1,t1=41.3;if(t<t0||t>t1)return;const a=env(t,t0,t1,.2,.2);
- const pa=eBack(lin(t,38.59,38.85)),pd=eBack(lin(t,39.35,39.6));const pulseA=t>38.59&&t<39.35?1+.05*Math.sin(t*20):1,pulseD=t>39.35?1+.05*Math.sin(t*20):1;
+ const bo=1-eOut(lin(t,40.2,40.38));
+ const pa=eBack(lin(t,38.59,38.85))*bo,pd=eBack(lin(t,39.35,39.6))*bo;const pulseA=t>38.59&&t<39.35?1+.05*Math.sin(t*20):1,pulseD=t>39.35?1+.05*Math.sin(t*20):1;
  x.save();x.globalAlpha=a;
- if(pa>0){x.save();x.translate(300,250);x.rotate(-.06);x.scale(pa*pulseA,pa*pulseA);shadow(20,10,.45);x.fillStyle=ORANGE;rr(-210,-80,420,160,80);x.fill();noShadow();x.save();x.translate(-120,0);icon('check',70,NAVY);x.restore();font(66);x.fillStyle=NAVY;x.fillText('AGREE',-70,24);x.restore()}
- if(pd>0){x.save();x.translate(780,250);x.rotate(.06);x.scale(pd*pulseD,pd*pulseD);shadow(20,10,.45);x.fillStyle=CREAM;rr(-250,-80,500,160,80);x.fill();noShadow();x.save();x.translate(-160,0);icon('x',60,NAVY);x.restore();font(66);x.fillStyle=NAVY;x.fillText('DISAGREE',-110,24);x.restore()}
- const cp=eBack(lin(t,40.33,40.6));if(cp>0){x.save();x.translate(540,450);x.scale(cp,cp);shadow(20,10,.45);x.fillStyle='rgba(1,21,57,.95)';rr(-360,-60,720,120,60);x.fill();noShadow();x.save();x.translate(-290,0);icon('comment',56,SUN);x.restore();font(46);x.fillStyle=CREAM;x.fillText('Tell me in the comments',-240,16);x.restore()}
+ if(pa>0){x.save();x.translate(300,215);x.rotate(-.06);x.scale(.85*pa*pulseA,.85*pa*pulseA);shadow(20,10,.45);x.fillStyle=ORANGE;rr(-210,-80,420,160,80);x.fill();noShadow();x.save();x.translate(-120,0);icon('check',70,NAVY);x.restore();font(66);x.fillStyle=NAVY;x.fillText('AGREE',-70,24);x.restore()}
+ if(pd>0){x.save();x.translate(780,215);x.rotate(.06);x.scale(.85*pd*pulseD,.85*pd*pulseD);shadow(20,10,.45);x.fillStyle=CREAM;rr(-250,-80,500,160,80);x.fill();noShadow();x.save();x.translate(-160,0);icon('x',60,NAVY);x.restore();font(66);x.fillStyle=NAVY;x.fillText('DISAGREE',-110,24);x.restore()}
+ const cp=eBack(lin(t,40.3,40.6));if(cp>0){x.save();x.translate(540,220);x.scale(cp,cp);shadow(20,10,.45);x.fillStyle='rgba(1,21,57,.95)';rr(-380,-62,760,124,62);x.fill();noShadow();x.lineWidth=4;x.strokeStyle=ORANGE;x.stroke();x.save();x.translate(-305,0);icon('comment',56,SUN);x.restore();font(48);x.fillStyle=CREAM;x.fillText('Tell me in the comments',-250,17);x.restore()}
  x.restore();}
 // ---------- full-screen gap animations ----------
 function gapFrame(t,g0,g1,drawFn,theme){
@@ -135,8 +136,8 @@ function draw(t){
  chip(t,3.41,4.5,{s:'Watch this',sz:70,x:540,y:300,rot:-4,bg:ORANGE,icon:'target'});
  // $5M for one founder
  slab(t,7.3,10.8,'$5M CLOSED',{y:220,sz:96,bg:ORANGE,rot:-4});burst(t,7.35,840,220,SUN,12,160);
- chip(t,9.0,10.8,{s:'for one founder',sz:52,x:520,y:390,rot:3,icon:'user'});
- chip(t,9.85,10.8,{s:'just like you',sz:44,x:650,y:510,rot:-4,bg:ORANGE});
+ chip(t,9.0,10.8,{s:'for one founder',sz:44,x:320,y:345,rot:-3,icon:'user'});
+ chip(t,9.85,10.8,{s:'just like you',sz:42,x:800,y:345,rot:3,bg:ORANGE});
  chip(t,10.95,12.05,{s:'Fun fact',sz:70,x:540,y:280,rot:-5,bg:ORANGE,icon:'flame'});
  donutCard(t);
  slab(t,17.9,19.85,'NOT NEW LEADS',{y:230,sz:84,rot:-3,strike:18.5});
