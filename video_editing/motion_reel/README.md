@@ -40,3 +40,18 @@ Fonts and mark: `https://verth.it/assets/fonts/manrope-var-latin.woff2`,
   speeds up 1.1×, cleans up the voice, adds a CC0 music bed (ducked) and SFX on the detected onsets, and sets
   loudness to -14 LUFS with true peak under -1.5 dBTP.
 - `projects/three_reels/tpl.html` and `make.py`: the cover template (portrait card cropped above the caption line).
+
+## Creative-style builds (projects/16dec_styles)
+Three styles share `lib.js` (helpers, icons, end card, per-shot caption safe zones):
+- **Kinetic Bold** (a): slam captions, stamps, flashes, shake.
+- **Sticker Pop** (b): elastic sticker captions, doodles, a phone cutaway.
+- **Editorial Split** (c): lower thirds, chapters, a split screen (done in `composite2.py` via `split`).
+
+Steps:
+1. `transcribe2.py` (punctuation-aware, VAD-aligned).
+2. `timeline2.py <tl.json>`: fixes, joins, emphasis and grouping.
+3. `render2.js <html> <cfg.json> <dir> <from> <to>` with `SPEED=1.1`.
+4. `composite2.py <comp.json> <ovdir> <out.mp4>`: zoom plan, shakes, PiPs, split.
+5. `mix2.py <audio.json> <mix.wav>`: voice clean-up, CC0 music, timed SFX cue list.
+
+Mux, and set -14 LUFS with `volume` and `alimiter`.
