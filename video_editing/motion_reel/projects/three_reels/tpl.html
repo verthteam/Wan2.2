@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:M;src:url(manrope.woff2);font-weight:200 800}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;font-family:M;background:linear-gradient(180deg,#021A45 0%,#071028 55%,#050B1C 100%);position:relative}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(230,229,228,.07) 1.6px,transparent 1.8px);background-size:54px 54px}
+.glow{position:absolute;left:140px;top:300px;width:800px;height:800px;border-radius:50%;background:radial-gradient(closest-side,rgba(244,114,1,.35),rgba(244,114,1,0))}
+.brand{position:absolute;top:262px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:14px;color:#FAF9F6;font-weight:800;font-size:30px;letter-spacing:8px}
+.brand img{width:46px}
+.ph{position:absolute;left:190px;top:350px;width:700px;height:700px;border-radius:56px;padding:7px;background:linear-gradient(135deg,#FD9302,#F47201);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.ph img{width:100%;height:100%;border-radius:50px;object-fit:cover;display:block}
+.kick{position:absolute;top:1118px;left:0;right:0;text-align:center;color:#FD9302;font-weight:800;font-size:32px;letter-spacing:7px}
+h1{position:absolute;top:1168px;left:50px;right:50px;text-align:center;color:#FAF9F6;font-weight:800;font-size:112px;line-height:1.03;letter-spacing:-2px}
+h1 b{color:#011539;background:linear-gradient(135deg,#FD9302,#F47201);padding:0 18px;border-radius:22px;display:inline-block;line-height:1.12}
+.chip{position:absolute;top:1548px;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(11,23,51,.92);border:2px solid rgba(244,114,1,.55);border-radius:999px;padding:18px 34px;color:#E6E5E4;font-weight:700;font-size:32px}
+.chip span{color:#FD9302;font-weight:800}
+</style></head><body>
+<div class="dots"></div><div class="glow"></div>
+<div class="brand"><img src="mark.png">VERTH</div>
+<div class="ph"><img src="{{IMG}}"></div>
+<div class="kick">{{K}}</div>
+<h1>{{H}}</h1>
+<div class="chip">{{C}}</div>
+</body></html>

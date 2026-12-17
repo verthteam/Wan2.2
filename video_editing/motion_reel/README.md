@@ -33,3 +33,10 @@ Fonts and mark: `https://verth.it/assets/fonts/manrope-var-latin.woff2`,
   Stock comes from Kenney (interface-sounds, impact-sounds) and OpenGameArt (air-whoosh, swishes-sound-pack,
   keyboard-soundpack-1, chill-lofi-inspired). Credits are in projects/follow_ups/Verth_FollowUps_audio_credits.md.
   Kenney packs download through `https://kenney.nl/download-link/<id>` with the page's cookies.
+
+## Polishing already-edited exports (captions/cards burned in)
+- `events.py VIDEO events.json`: detects cuts and card/graphic onsets from frame differences.
+- `enhance.py rN WORKDIR STOCK_DIR MUSIC MUSIC_START OUT.mp4`: trims the silent end-card tail (last word + 2.1 s),
+  speeds up 1.1×, cleans up the voice, adds a CC0 music bed (ducked) and SFX on the detected onsets, and sets
+  loudness to -14 LUFS with true peak under -1.5 dBTP.
+- `projects/three_reels/tpl.html` and `make.py`: the cover template (portrait card cropped above the caption line).
