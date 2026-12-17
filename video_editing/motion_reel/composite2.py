@@ -40,11 +40,34 @@ def roundmask(w,h,r):
         d=np.sqrt((X-cx)**2+(Y-cy)**2); corner=((X-cx)*(1 if cx>r else -1)>=0)&((Y-cy)*(1 if cy>r else -1)>=0)
         m[sel&corner]=np.clip(r-d[sel&corner]+.5,0,1)
     return m[...,None]
+def trans_fx(t):
+    for i,tr in enumerate(cfg.get('trans',[])):
+        c=tr['t']; ty=tr['type']
+        if ty=='whip' and abs(t-c)<0.11: return ('whip',1-abs(t-c)/0.11,-1 if t<c else 1,i)
+        if ty=='zoom' and c<=t<c+0.32: return ('zoom',1-(t-c)/0.32,0,i)
+        if ty=='glitch' and c-0.07<=t<c+0.12: return ('glitch',1-abs(t-c)/0.12,0,i)
+    return None
 def compose(t,raw):
     z=zoom(t); dx,dy=shake(t)
+    fx=trans_fx(t)
+    if fx and fx[0]=='whip': dx+=fx[2]*-1*160*fx[1]
+    if fx and fx[0]=='zoom': z*=1+0.2*eOut(fx[1])**1
     if abs(z-1)>1e-4 or dx or dy:
         M=np.float32([[z,0,AX-z*AX+dx],[0,z,AY-z*AY+dy]]); fr=cv2.warpAffine(raw,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
     else: fr=raw
+    if fx and fx[0]=='whip':
+        L=int(10+110*fx[1]); k=np.ones((1,L),np.float32)/L; fr=cv2.filter2D(fr,-1,k)
+    if fx and fx[0]=='zoom' and fx[1]>0.35:
+        acc=fr.astype(np.float32); n=4
+        for j in range(1,n):
+            zz=1+0.025*j*fx[1]; M=np.float32([[zz,0,AX-zz*AX],[0,zz,AY-zz*AY]]); acc+=cv2.warpAffine(fr,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
+        fr=(acc/n).astype(np.uint8)
+    if fx and fx[0]=='glitch':
+        k=fx[1]; o=int(28*k); g=fr.copy(); g[:,:,0]=np.roll(fr[:,:,0],o,1); g[:,:,2]=np.roll(fr[:,:,2],-o,1)
+        rng=np.random.default_rng(int(t*1000))
+        for _ in range(5):
+            y0=int(rng.integers(0,H-80)); h=int(rng.integers(20,90)); g[y0:y0+h]=np.roll(g[y0:y0+h],int(rng.integers(-90,90)*k),1)
+        fr=g
     f=fr.astype(np.float32)
     sp,s=split_p(t)
     if sp>0:

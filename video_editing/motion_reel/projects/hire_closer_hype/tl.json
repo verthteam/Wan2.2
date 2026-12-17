@@ -1,0 +1,4 @@
+{"words":"words2.json","out":"captions.json","max_words":3,"max_chars":16,
+ "fixes":{"76":"Now,"},
+ "joins":[["$5","million"],["3","million"],["follow-ups"]],
+ "emph":["closer","$5 million","founder","3 million","paid","existing","clients","strangers","buyers","crms","follow-ups","success","sales","agree","disagree","comments"]}

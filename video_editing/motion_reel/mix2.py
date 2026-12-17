@@ -12,7 +12,7 @@ LIB={'swish':(SW+'swish-7.wav',),'swish2':(SW+'swish-9.wav',),'swishS':(SW+'swis
  'tick':(K+'tick_001.ogg',),'tick2':(K+'tick_002.ogg',),'tick4':(K+'tick_004.ogg',),'pluck':(K+'pluck_001.ogg',),'pluck2':(K+'pluck_002.ogg',),
  'drop':(K+'drop_001.ogg',),'drop2':(K+'drop_002.ogg',),'drop4':(K+'drop_004.ogg',),'glass2':(K+'glass_002.ogg',),'glass5':(K+'glass_005.ogg',),'glass1':(K+'glass_001.ogg',),
  'select1':(K+'select_001.ogg',),'select3':(K+'select_003.ogg',),'switch':(K+'switch_002.ogg',),'chime':(K+'glass_004.ogg',),'confirm':(K+'confirmation_002.ogg',),
- 'confirm1':(K+'confirmation_001.ogg',),'confirm3':(K+'confirmation_003.ogg',),'maximize':(K+'maximize_003.ogg',),'bong':(K+'bong_001.ogg',)}
+ 'confirm1':(K+'confirmation_001.ogg',),'confirm3':(K+'confirmation_003.ogg',),'maximize':(K+'maximize_003.ogg',),'bong':(K+'bong_001.ogg',),'glitch':(K+'glitch_002.ogg',),'glitch2':(K+'glitch_004.ogg',)}
 cache={}
 def get(n):
     if n not in cache:
