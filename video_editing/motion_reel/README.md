@@ -26,3 +26,10 @@ Fonts and mark: `https://verth.it/assets/fonts/manrope-var-latin.woff2`,
 7. `python3 composite.py SRC ov video_noaudio.mp4`: zoom plan (SEG) + overlay + PiP.
 8. `python3 audio.py SRC mix.f32`: voice + ducked music + SFX (event times inside).
 9. Mux with `volume`+`alimiter`, and check `ebur128` for I = -14 LUFS and TP < -1.5.
+
+## v2 changes: speed and stock audio
+- `SPEED=1.1` (an environment variable) for `render_overlay.js` and `composite.py` retimes the graphics and picture. The source is read at its native 50 fps, so motion stays smooth.
+- `mix_stock.py SRC STOCK_DIR out.f32`: voice `atempo=1.1` plus CC0 stock SFX and music placed on the same cues.
+  Stock comes from Kenney (interface-sounds, impact-sounds) and OpenGameArt (air-whoosh, swishes-sound-pack,
+  keyboard-soundpack-1, chill-lofi-inspired). Credits are in projects/follow_ups/Verth_FollowUps_audio_credits.md.
+  Kenney packs download through `https://kenney.nl/download-link/<id>` with the page's cookies.
